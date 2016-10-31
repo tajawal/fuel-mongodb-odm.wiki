@@ -19,11 +19,11 @@ MongoDb PHP ODM is a simple object wrapper for the Mongo PHP driver classes whic
 ## Basic Idea
 
 The basic idea is to boil the usage of the Mongo PHP library down to three classes:
-* [[Mongo_Database]]
-* [[Mongo_Collection]]
-* [[Mongo_Document]]
+* [[Database]]
+* [[Collection]]
+* [[Document]]
 
-### [[Mongo_Database]]
+### [[Database]]
 
 This class encapsulates the functionality of the Mongo connection and the MongoDb class into one since in most cases an application will interface with only one database. Interfacing with more than one database is still possible, but they will not share a single connection. Features afforded by this class:
 * Configurations are described with names such as 'default'. Kohana loads this configuration in the typical Kohana fashion, other frameworks can simply specify it as an argument to @Mongo_Database::instance('default',array(...))@ to set the default configuration.
@@ -32,7 +32,7 @@ This class encapsulates the functionality of the Mongo connection and the MongoD
 * Lazy database connections.
 * Profiler for all database requests, if enabled.
 
-### [[Mongo_Collection]]
+### [[Collection]]
 
 This class accomplishes the following:
 * Allows query results to be accessed as an iterator of models rather than arrays when used in conjunction with Mongo_Document.
@@ -40,7 +40,7 @@ This class accomplishes the following:
 * Allows query building by aggregating query parameters, cursor options, requested fields, etc..
 * Debugging can be made easier by using the @__toString()@ method to get a string representing the full query, again mimicking the syntax of the MongoDb shell.
 
-### [[Mongo_Document]]
+### [[Document]]
 
 This class objectifies a document (or row) in the database. Extend the base class for each of your data models, typically one per collection and enjoy some very simple CRUD operations with niceties like:
 * @before_*@ and @after_*@ methods for you to implement for transparently added functionality such as updating timestamps, validation, etc..
